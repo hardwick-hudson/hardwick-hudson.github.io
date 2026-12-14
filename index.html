@@ -3,189 +3,146 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hudson Hardwick portfolio</title>
-<meta name="description" content="Hudson Hardwick, web developer in New York. Websites and web apps, with live examples.">
+<title>Hudson Hardwick</title>
+<meta name="description" content="Hudson Hardwick builds websites and web apps in New York.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Sofia+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f3ece6);--mute:light-dark(#5c5c5c,#b5aca4);--line:light-dark(#e4e4e4,#2e2420);--acc:light-dark(#e8401a,#ff6a45);--soft:light-dark(#f5f3f1,#1c1512)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12141a);--ink:light-dark(#15171c,#eceef2);--mute:light-dark(#5d626c,#a3a9b5);--acc:light-dark(#2747d6,#8ea2ff);--line:light-dark(#e6e7ea,#262a33)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
-a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
-a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+a{color:var(--acc);text-underline-offset:3px}
+a:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px}
+.in{max-width:1120px;margin:0 auto;padding:0 max(5vw,20px)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* nav */
+nav .in{display:flex;justify-content:space-between;align-items:center;min-height:68px;gap:16px}
+nav b{font-weight:500}
+nav a{color:var(--ink);text-decoration:none;margin-left:22px;padding:10px 0;display:inline-block}
+nav a:hover{text-decoration:underline}
+
+/* hero */
+.hero{padding:clamp(48px,9vw,120px) 0 clamp(48px,7vw,96px)}
+.hero h1{font-size:clamp(52px,10vw,124px);font-weight:700;line-height:.95;letter-spacing:-.03em}
+.hero .row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px 64px;margin-top:clamp(28px,4vw,48px);align-items:end}
+.hero .row p{font-size:clamp(19px,2vw,23px);line-height:1.45;max-width:30em}
+.hero .side{color:var(--mute);font-size:16px;line-height:1.7}
+.hero .side a{font-size:17px;font-weight:500}
+@media(max-width:760px){.hero .row{grid-template-columns:minmax(0,1fr)}}
+
+/* felt */
+.felt{background:#0E2A20;color:#F2EADB;padding:clamp(48px,7vw,96px) 0}
+.felt .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px 72px;align-items:center}
+.felt .tag{color:#A9A496;font-size:16px}
+.felt h2{font-size:clamp(44px,6vw,72px);font-weight:700;letter-spacing:-.02em;line-height:1;margin:8px 0 22px}
+.felt p{max-width:34em;margin-top:14px}
+.felt p.dim{color:#C9C2B3}
+.felt a{color:#6FD3A0;font-weight:500}
+.felt .stack{color:#A9A496;font-size:15px;margin-top:22px}
+@media(max-width:820px){.felt .in{grid-template-columns:minmax(0,1fr)}}
+.phone{margin:0 auto;width:min(270px,74vw);aspect-ratio:9/18.5;background:#191b18;border-radius:40px;padding:10px;box-shadow:0 34px 60px -24px rgba(0,0,0,.7),inset 0 0 0 2px #3a3d37}
+.scr{height:100%;background:#0B0C0A;border-radius:31px;padding:24px 16px 16px;display:flex;flex-direction:column;gap:14px;font-size:13px;color:#F2EADB}
+.top{display:flex;justify-content:space-between;align-items:baseline}
+.top b{font-family:Georgia,serif;font-size:20px}
+.top span,.ledger span{color:#A9A496}
+.net{background:linear-gradient(160deg,#1A4634,#123527);border-radius:16px;padding:16px 14px}
+.net span{color:#A9A496}
+.net strong{display:block;font-size:46px;line-height:1;font-weight:700;color:#6FD3A0;font-variant-numeric:tabular-nums;margin-top:6px}
+.ledger{list-style:none;margin:0;padding:0}
+.ledger li{display:grid;grid-template-columns:1fr auto auto;gap:10px;padding:8px 2px;border-bottom:1px solid #262822}
+.ledger li span:first-child{color:#F2EADB}
+.btn{margin-top:auto;background:#2B6F50;border-radius:12px;text-align:center;padding:13px;font-weight:500}
+.cap{color:#A9A496;font-size:14px;text-align:center;margin-top:14px}
+
+/* more */
+.more{padding:clamp(56px,8vw,104px) 0}
+.more h2{font-size:clamp(30px,3.6vw,40px);font-weight:700;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 48px;margin-top:36px}
+.grid h3{font-size:22px;font-weight:700;margin-bottom:10px}
+.grid p+p{margin-top:10px}
+.grid .stack{color:var(--mute);font-size:15px;margin-top:14px}
+.grid .go{margin-top:14px;font-weight:500}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+
+/* contact */
+footer{border-top:1px solid var(--line);padding:clamp(48px,7vw,88px) 0}
+footer p{color:var(--mute)}
+footer a{display:inline-block;font-size:clamp(24px,4vw,44px);font-weight:700;letter-spacing:-.02em;margin-top:8px;word-break:break-all}
 </style>
 </head>
 <body>
 
-<style>
-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:18px;border-bottom:1px solid var(--line)}
-nav b{font-family:"Sofia Sans Condensed",sans-serif;font-size:22px;letter-spacing:.01em}
-nav div{display:flex;gap:20px;font-size:15px}
-nav div a{text-decoration:none;padding:10px 0}
-nav div a:hover{text-decoration:underline}
-</style>
-<nav class="band" style="padding-block:14px">
-  <b>Hudson Hardwick</b>
-  <div><a href="#work">Work</a><a href="#contact">Contact</a></div>
-</nav>
+<nav><div class="in"><b>Hudson Hardwick</b><span><a href="#work">Work</a><a href="#contact">Contact</a></span></div></nav>
 
-<style>
-.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center}
-.hero h1{font-size:clamp(40px,6.2vw,76px);max-width:11ch}
-.hero .lede{font-size:clamp(17px,1.6vw,20px);max-width:34em;margin:22px 0 0}
-.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:28px 0 0;padding:0;list-style:none;color:var(--mute);font-size:15px}
-.facts b{color:var(--ink);font-weight:600}
-.cta{display:inline-flex;align-items:center;min-height:48px;margin-top:30px;padding:0 22px;background:var(--acc);color:#fff;border-radius:6px;text-decoration:none;font-weight:600}
-.cta:hover{filter:brightness(1.05)}
-.stage{background:var(--soft);border-radius:14px;padding:clamp(24px,4vw,48px) 16px 18px;display:flex;flex-direction:column;align-items:center}
-.phone{width:min(260px,72vw);aspect-ratio:9/18.5;background:#1b1d1a;border-radius:38px;padding:10px;box-shadow:0 30px 50px -20px rgba(0,0,0,.45),inset 0 0 0 2px #3a3d37}
-.scr{height:100%;background:#0B0C0A;border-radius:29px;padding:22px 16px 16px;display:flex;flex-direction:column;gap:14px;color:#F2EADB;font-size:13px}
-.ph-top{display:flex;justify-content:space-between;align-items:baseline}
-.ph-top b{font-family:Georgia,serif;font-size:20px}
-.ph-top span{color:#A9A496}
-.ph-net{background:linear-gradient(160deg,#1A4634,#0E2A20);border-radius:16px;padding:16px 14px}
-.ph-net small{color:#A9A496;font-size:13px}
-.ph-net strong{display:block;font:800 46px/1 "Sofia Sans Condensed",sans-serif;color:#6FD3A0;font-variant-numeric:tabular-nums;margin-top:6px}
-.ph-led{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.ph-led li{display:grid;grid-template-columns:1fr auto auto;gap:10px;padding:8px 2px;border-bottom:1px solid #262822}
-.ph-led li span:nth-child(2){color:#A9A496}
-.ph-led b{font-variant-numeric:tabular-nums}
-.ph-btn{margin-top:auto;background:#2B6F50;border-radius:12px;text-align:center;padding:13px;font-weight:600}
-.note{color:var(--mute);font-size:13px;margin:16px 0 0}
-@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
-</style>
-<header class="band">
-  <div class="wrap hero">
-    <div>
-      <h1>I build websites and web apps.</h1>
-      <p class="lede">I'm a CS grad in New York. I've looked after a nonprofit's website since 2021, and lately I've been building my own apps from scratch. Here's some of it.</p>
-      <ul class="facts">
-        <li><b>Bachelor's in Computer Science</b>, Skidmore College, 2026</li>
-        <li><b>Client website work</b> since 2021</li>
-        <li><b>Based in</b> New York</li>
-      </ul>
-      <a class="cta" href="#work">See the work</a>
-    </div>
-    <div class="stage" aria-label="Drawing of the Felt poker app on a phone">
-      <div class="phone"><div class="scr">
-        <div class="ph-top"><b>Felt</b><span>Room K7Q2PD</span></div>
-        <div class="ph-net"><small>Your night</small><strong>+$85</strong></div>
-        <ul class="ph-led">
-          <li><span>Sam</span><span>Rebuy</span><b>$40</b></li>
-          <li><span>Priya</span><span>Buy-in</span><b>$60</b></li>
-          <li><span>Marco</span><span>Buy-in</span><b>$60</b></li>
-          <li><span>You</span><span>Buy-in</span><b>$60</b></li>
-        </ul>
-        <div class="ph-btn">Add a rebuy</div>
-      </div></div>
-      <p class="note">A sketch of Felt. The numbers are made up.</p>
+<header class="hero"><div class="in">
+  <h1>Hudson<br>Hardwick</h1>
+  <div class="row">
+    <p>I build websites and web apps in New York. I've run the website for a Pelham nonprofit since 2021, and I built Felt, the app my friends and I use for our home poker game.</p>
+    <div class="side">
+      Bachelor's in Computer Science, Skidmore, 2026<br>
+      <a href="mailto:hudsonh.dev@gmail.com">hudsonh.dev@gmail.com</a>
     </div>
   </div>
-</header>
+</div></header>
 
-<style>
-#work{border-top:1px solid var(--line)}
-#work h2{font-size:clamp(32px,4vw,46px)}
-#work .intro{color:var(--mute);max-width:40em;margin:12px 0 0}
-.proj{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2.1fr);gap:clamp(20px,4vw,56px);padding-block:clamp(28px,3.5vw,44px);border-bottom:1px solid var(--line)}
-.proj:last-child{border-bottom:0}
-.meta{display:flex;flex-direction:column;gap:8px;font-size:15px;color:var(--mute)}
-.kind{color:var(--acc);font-weight:600}
-.meta a{color:var(--ink);font-weight:600;word-break:break-word}
-.proj h3{font-size:clamp(28px,3.2vw,40px)}
-.proj p{max-width:62ch;margin:12px 0 0}
-.proj ul{margin:14px 0 0;padding-left:20px;max-width:62ch}
-.proj li{margin:4px 0}
-.stack-list{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
-.stack-list li{background:var(--soft);border-radius:999px;padding:5px 12px;font-size:14px;margin:0}
-.lead h3{font-size:clamp(34px,4.4vw,52px)}
-@media(max-width:760px){.proj{grid-template-columns:minmax(0,1fr)}.meta{flex-direction:row;flex-wrap:wrap;gap:6px 16px}}
-</style>
-<section id="work" class="band">
-  <div class="wrap">
-    <h2>Work</h2>
-    <div id="projects"></div>
-  </div>
-</section>
-
-<style>
-#tools{background:var(--soft)}
-#tools .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2.1fr);gap:clamp(20px,4vw,56px)}
-#tools h2{font-size:clamp(28px,3.2vw,40px)}
-#tools p{margin:0;max-width:62ch}
-@media(max-width:760px){#tools .wrap{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="tools" class="band">
-  <div class="wrap">
-    <h2>Tools</h2>
-    <div>
-      <p>For content sites I use WordPress, or plain HTML, CSS and JavaScript. For apps I use Next.js, TypeScript and PostgreSQL, with Supabase for sign-in and live data. I put things live on Vercel and GitHub Pages.</p>
-    </div>
-  </div>
-</section>
-
-<style>
-#contact{background:var(--ink);color:var(--bg)}
-#contact .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
-#contact h2{font-size:clamp(34px,5vw,60px);max-width:14ch}
-#contact p{margin:10px 0 0;opacity:.8}
-#contact .mail{font-size:clamp(20px,2.4vw,28px);font-weight:600;color:var(--bg);text-decoration-color:var(--acc);word-break:break-all}
-</style>
-<footer id="contact" class="band">
-  <div class="wrap">
-    <div>
-      <h2>Get in touch</h2>
-      <p>Hudson Hardwick, New York</p>
-    </div>
-    <a class="mail" href="mailto:hudsonh.dev@gmail.com">hudsonh.dev@gmail.com</a>
-  </div>
-</footer>
-
-<script>
-{
-const P=[
- {lead:true,name:"Felt",kind:"Live web app",when:"Launched December 2026",url:"https://splashthepot.club",link:"splashthepot.club",
-  what:"An app for my home poker game. Everyone joins a room with a code, buy-ins show up on every phone as they happen, and at the end of the night it tells everyone who owes who.",
-  did:"I built it because my friends and I needed one place to track the money. I did all of it: the design, the database, sign-in and getting it live.",
-  pts:["Updates live on every phone at the table","Sign in with an email code or Google","Saves to your home screen like a regular app","The settle-up math is unit tested"],
-  stack:["Next.js","TypeScript","Tailwind CSS","Supabase","PostgreSQL","Vercel"]},
- {name:"Project Community website",kind:"Client website",when:"2021 to now",url:"https://projectcommunity.us",link:"projectcommunity.us",
-  what:"The website for a nonprofit in Pelham, NY that has run youth programs since 1985.",
-  did:"I've kept their WordPress site going since 2021: new pages, updates, and custom HTML, CSS and JavaScript. I'm also their IT consultant: I run their Google Workspace and support their staff.",
-  pts:[],stack:["WordPress","HTML","CSS","JavaScript"]},
- {name:"csv-analyzer",kind:"Web tool",when:"Live demo",url:"https://hardwick-hudson.github.io/csv-analyzer/",link:"Open the demo",
-  what:"Drop a CSV file on the page and it tells you what's in it in plain English, gives you stats for each column, and flags problems like outliers, blanks and duplicate rows.",
-  did:"It all runs in your browser, so your data never gets uploaded anywhere. The whole thing is one HTML file.",
-  pts:[],stack:["HTML","CSS","JavaScript"]},
- {name:"filing-watch",kind:"Working prototype",when:"In progress",url:"",link:"Code available on request",
-  what:"Pulls company filings from the SEC and uses Claude to pull out the key facts: who's involved, dates and dollar amounts. Every fact has to come with an exact quote from the filing, or it gets flagged.",
-  did:"The import, the extraction and the quote check all work. The interface and getting it live are next.",
-  pts:[],stack:["Next.js","TypeScript","PostgreSQL","Anthropic API"]}
-];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById("projects").innerHTML=P.map(p=>`
- <article class="proj${p.lead?" lead":""}">
-  <div class="meta">
-   <span class="kind">${esc(p.kind)}</span>
-   <span>${esc(p.when)}</span>
-   ${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.link)} &#8599;</a>`:`<span>${esc(p.link)}</span>`}
+<section class="felt" id="work"><div class="in">
+  <div>
+    <p class="tag">Web app, live since December 2026</p>
+    <h2>Felt</h2>
+    <p>A web app for home poker games. Everyone at the table joins a room with a code. Buy-ins and rebuys show up on every phone right away, and at the end of the night it tells you who owes who.</p>
+    <p class="dim">I built it for my own game and did all of it: the design, the database, sign-in and hosting. You sign in with Google or an email code, and you can add it to your home screen like any other app.</p>
+    <p><a href="https://splashthepot.club">splashthepot.club</a></p>
+    <p class="stack">Next.js, TypeScript, Supabase, Vercel</p>
   </div>
   <div>
-   <h3>${esc(p.name)}</h3>
-   <p>${esc(p.what)}</p>
-   <p>${esc(p.did)}</p>
-   ${p.pts.length?`<ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
-   <ul class="stack-list">${p.stack.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    <div class="phone" role="img" aria-label="Sketch of the Felt app on a phone, showing a room code, a player's net for the night and a list of buy-ins"><div class="scr">
+      <div class="top"><b>Felt</b><span>Room K7Q2PD</span></div>
+      <div class="net"><span>Your night</span><strong>+$85</strong></div>
+      <ul class="ledger">
+        <li><span>Sam</span><span>Rebuy</span><b>$40</b></li>
+        <li><span>Priya</span><span>Buy-in</span><b>$60</b></li>
+        <li><span>Marco</span><span>Buy-in</span><b>$60</b></li>
+        <li><span>You</span><span>Buy-in</span><b>$60</b></li>
+      </ul>
+      <div class="btn">Add a rebuy</div>
+    </div></div>
+    <p class="cap">Sketch of Felt. The numbers are made up.</p>
   </div>
- </article>`).join("");
-}
-</script>
+</div></section>
+
+<section class="more"><div class="in">
+  <h2>More work</h2>
+  <div class="grid">
+    <article>
+      <h3>Project Community</h3>
+      <p>The website for a Pelham, NY nonprofit that runs youth programs.</p>
+      <p>I've kept it up since 2021: new pages, updates, and custom HTML, CSS and JavaScript. I also handle their IT and Google Workspace.</p>
+      <p class="go"><a href="https://projectcommunity.us">projectcommunity.us</a></p>
+      <p class="stack">WordPress</p>
+    </article>
+    <article>
+      <h3>csv-analyzer</h3>
+      <p>Drop in a spreadsheet (CSV) and it explains what's in it in plain English, with stats for each column and flags for problems like blanks and duplicates.</p>
+      <p>It runs in your browser, so the file never gets uploaded.</p>
+      <p class="go"><a href="https://hardwick-hudson.github.io/csv-analyzer/">Try the demo</a></p>
+      <p class="stack">HTML, CSS, JavaScript</p>
+    </article>
+    <article>
+      <h3>filing-watch</h3>
+      <p>Pulls company filings from the SEC and uses Claude to pick out the key facts. Each fact has to come with the exact quote it came from, or it gets flagged.</p>
+      <p>Still in progress. Code on request.</p>
+      <p class="stack">Next.js, TypeScript, PostgreSQL</p>
+    </article>
+  </div>
+</div></section>
+
+<footer id="contact"><div class="in">
+  <p>Want to work together? Email me.</p>
+  <a href="mailto:hudsonh.dev@gmail.com">hudsonh.dev@gmail.com</a>
+</div></footer>
+
 </body>
 </html>
